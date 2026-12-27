@@ -1,0 +1,26 @@
+# MargRaksha10 shared hazards
+
+Bad roads reported by drivers. The MargRaksha10 app reads `Bad_Roads_Log.csv`
+when it opens and when a drive starts, and warns drivers near each active row.
+
+Everything here is public, including the exact place and time of each report.
+
+## Approving a report
+
+1. Open the report under **Issues** and check it.
+2. Copy the row or rows under "To merge into Bad_Roads_Log.csv".
+3. Open `Bad_Roads_Log.csv`, choose **Edit**, and paste them below the last row.
+4. Commit to `main`, then close the issue.
+
+Phones pick it up the next time the app opens or a drive starts with internet,
+usually within about five minutes of the commit.
+
+## When a road is repaired
+
+Change `Active` to `Resolved` in its row, or delete the row.
+
+## Rows
+
+- Keep the first line of the file as it is. The app ignores the file without it.
+- `Road_Area` must hold the position in quotes, such as `"17.40000, 78.50000"`.
+- `Vehicle_Affected` is `Both`, `Car` or `Two-Wheeler`.
