@@ -17,7 +17,8 @@ usually within about five minutes of the commit.
 
 ## When a road is repaired
 
-Change `Active` to `Resolved` in its row, or delete the row.
+Change `Active` to `Resolved` in its row. Do not empty the list: phones keep
+the last rows they had when the file has none.
 
 ## Rows
 
