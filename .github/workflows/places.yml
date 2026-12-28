@@ -1,0 +1,48 @@
+# Makes the lists of places in India anew each month, for the app to download.
+# They are on the branch "places", which holds only the latest.
+name: Places
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build_places.py, .github/workflows/places.yml]
+  schedule:
+    # Overture Maps publishes in the third week of the month.
+    - cron: '17 21 26 * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: places
+
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow numpy
+      - run: mkdir out && python3 build_places.py out
+      - name: Replace the branch "places"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp LICENSE-places.txt out/LICENSE.txt
+          cd out
+          git init -q -b places
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Places of $(date -u +%Y-%m)"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" places
+      - name: Keep the schedule on
+        # GitHub turns it off after 60 days without other activity.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/places.yml/enable"

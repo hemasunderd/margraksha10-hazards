@@ -25,3 +25,11 @@ the last rows they had when the file has none.
 - Keep the first line of the file as it is. The app ignores the file without it.
 - `Road_Area` must hold the position in quotes, such as `"17.40000, 78.50000"`.
 - `Vehicle_Affected` is `Both`, `Car` or `Two-Wheeler`.
+
+## Places in India
+
+The branch `places` holds lists of places in all of India, from
+[Overture Maps](https://overturemaps.org) (CDLA-Permissive-2.0, see
+`LICENSE-places.txt`). The app downloads them. The workflow **Places** makes
+them anew on the 26th of each month with `build_places.py`; nothing has to be
+done by hand. To start it earlier: **Actions**, **Places**, **Run workflow**.
