@@ -509,10 +509,13 @@ def one_square(job):
 def main():
     out, places, tags = sys.argv[1:4]
     with open(tags) as file:
-        more = json.load(file)
-    tags = more['ways']
+        special = json.load(file)
+    tags = special['ways']
+    # Before the long work, not after it.
+    if len(sys.argv) < 5 and min(len(tags), len(special['spots'])) < 10_000:
+        sys.exit('Too few tags found')
     spots = collections.defaultdict(list)
-    for spot in more['spots']:
+    for spot in special['spots']:
         spots[square(*spot[1:])].append(spot)
     area = [float(x) for x in sys.argv[4:8]] or [6, 68, 37.5, 97.5]
     with open(places) as file:
@@ -601,8 +604,7 @@ def main():
     print(len(index), 'files,', roads, 'roads,',
           sum(e[1] for e in index.values()), 'bytes, main', index['main'])
     # Far too few: better the list of last month than half a list.
-    if len(sys.argv) < 5 and (roads < 5_000_000 or len(tags) < 10_000
-                              or len(more['spots']) < 10_000):
+    if len(sys.argv) < 5 and roads < 5_000_000:
         sys.exit('Too few roads found')
     with open(os.path.join(out, 'index.json'), 'w') as file:
         json.dump(dict(sorted(index.items())), file, separators=(',', ':'))
