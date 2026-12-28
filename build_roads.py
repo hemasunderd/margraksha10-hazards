@@ -7,7 +7,8 @@ no internet at all.
     python3 build_roads.py FOLDER PLACES_INDEX tags.json [south west north east]
 
 Overture leaves out what OpenStreetMap knows of street lights, how smooth a
-road is and where water runs over it. The first command reads that.
+road is, where water runs over it, and what is beside it: schools, rail
+crossings, speed breakers. The first command reads that.
 
 PLACES_INDEX is the index.json of build_places.py: its squares are India. In
 the folder come a file for each square of half a degree, main.bin with the
@@ -23,7 +24,10 @@ each is than the one before (x 100000; the first after the last of the road
 before). A signed number n is written 2n, or -2n - 1. Roads meet only at their
 ends. At the end the turns that are forbidden: how many, and for each the road
 and the next road, both x 2, + 1 if driven from its last point to its first.
-After that a 1 says that ROUGH, UNLIT and FORD were looked up.
+After that a 1 says that ROUGH, UNLIT and FORD were looked up. Then how many
+roads have a speed limit, and for each how many roads further on it is than the
+one before, and its km/h. Last how many SPOTS there are, and for each what it is
+and how much further north and east than the one before. main.bin has none.
 """
 
 import collections
@@ -52,9 +56,12 @@ KINDS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary',
 KIND = {k: i for i, k in enumerate(KINDS)}
 MAIN = 3  # The last kind in main.bin.
 LINK, ONEWAY, PRIVATE, UNPAVED, ROUND = 16, 32, 64, 128, 256
-ROUGH, UNLIT, FORD = 512, 1024, 2048
+ROUGH, UNLIT, FORD, WORKS = 512, 1024, 2048, 4096
+SPEED = 16  # In a program, not in a file: the speed limit is in the bits above.
+SPOTS = ['speed breaker', 'railway crossing', 'school', 'hospital', 'ford']
 COLUMNS = ['id', 'names', 'class', 'subclass', 'connectors', 'road_surface',
-           'access_restrictions', 'prohibited_transitions', 'routes', 'geometry']
+           'access_restrictions', 'prohibited_transitions', 'routes', 'speed_limits',
+           'road_flags', 'geometry']
 DRIVES = {'car', 'motor_vehicle', 'vehicle'}
 SIDE = 50000  # Half a degree.
 
@@ -70,8 +77,16 @@ def parquet(path):
 
 
 def read_tags(source, target):
-    """What is special about the ways of OpenStreetMap, by their number."""
+    """What is special about the ways of OpenStreetMap, by their number, and
+    the SPOTS."""
     import osmium
+
+    def points(only):
+        return osmium.FileProcessor(source, osmium.osm.NODE).with_filter(only)
+
+    def place(node):
+        return round(node.lat * 1e5), round(node.lon * 1e5)
+
     found = {}
     for way in osmium.FileProcessor(source, osmium.osm.WAY).with_filter(
             osmium.filter.KeyFilter('highway')):
@@ -82,9 +97,27 @@ def read_tags(source, target):
                 | (FORD if tag('ford') in ('yes', 'stream') else 0))
         if what:
             found[way.id] = what
-    print(len(found), 'ways with more to say')
+    grounds = {}  # Of schools and hospitals: a corner of each, and what it is.
+    for way in osmium.FileProcessor(source, osmium.osm.WAY).with_filter(
+            osmium.filter.TagFilter(('amenity', 'school'), ('amenity', 'hospital'))):
+        grounds[way.nodes[0].ref] = SPOTS.index(way.tags.get('amenity'))
+    spots = []
+    for node in points(osmium.filter.KeyFilter(
+            'traffic_calming', 'railway', 'amenity', 'ford')):
+        tag = node.tags.get
+        what = ('speed breaker' if tag('traffic_calming') in ('bump', 'hump', 'table')
+                else 'railway crossing' if tag('railway') == 'level_crossing'
+                else 'ford' if tag('ford') == 'yes'
+                else tag('amenity'))
+        if what in SPOTS:
+            spots.append((SPOTS.index(what), *place(node)))
+    if grounds:
+        for node in points(osmium.filter.IdFilter(grounds)):
+            spots.append((grounds[node.id], *place(node)))
+    print(len(found), 'ways with more to say,', len(spots), 'spots')
+    print({s: sum(k == i for k, *_ in spots) for i, s in enumerate(SPOTS)})
     with open(target, 'w') as file:
-        json.dump(found, file)
+        json.dump({'ways': found, 'spots': spots}, file)
 
 
 def way_of(sources):
@@ -143,6 +176,18 @@ def access(rules, at):
     return forward, back, private
 
 
+def limit(rules, at):
+    """The speed limit for cars, in km/h; 0 if not known."""
+    for r in rules or []:
+        w, most = r['when'] or {}, r['max_speed']
+        if (most and most['unit'] == 'km/h' and 10 <= most['value'] <= 140
+                and covers(r, at) and not any(
+                    w.get(k) for k in ('during', 'using', 'vehicle', 'heading'))
+                and (not w.get('mode') or set(w['mode']) & DRIVES)):
+            return most['value']
+    return 0
+
+
 def points(wkb):
     """Points x 100000 as (lat, lng), and how far along each is, 0 to 1."""
     little = '<' if wkb[0] == 1 else '>'
@@ -178,8 +223,8 @@ def read(job):
     ends = collections.defaultdict(list)
     turns, onward = [], {}
     columns = [table[c].to_pylist() for c in COLUMNS + ['sources']]
-    for (ident, names, kind, sub, meets, surface, rules, bans, routes,
-         wkb, sources) in zip(*columns):
+    for (ident, names, kind, sub, meets, surface, rules, bans, routes, limits,
+         flags, wkb, sources) in zip(*columns):
         line, along = points(wkb)
         if line is None:
             continue
@@ -213,6 +258,10 @@ def read(job):
             if any(covers(s, middle) and s['value'] in ('unpaved', 'gravel', 'dirt')
                    for s in surface or []):
                 what |= UNPAVED
+            if any(covers(f, middle) and 'is_under_construction' in (f['values'] or [])
+                   for f in flags or []):
+                what |= WORKS
+            what |= limit(limits, middle) << SPEED
             first, last = tuple(part[0].tolist()), tuple(part[-1].tolist())
             home = square(*first)
             if home in squares:
@@ -378,7 +427,7 @@ def simplify(line, most=3.0):
     return line[keep]
 
 
-def pack(roads, turns):
+def pack(roads, turns, spots=()):
     """The bytes of a file, see above."""
     roads.sort(key=lambda r: (r[2][0, 0] // 1000, r[2][0, 1] // 1000, r[0]))
     # The way a road is left or entered by, before points are left out.
@@ -399,12 +448,25 @@ def pack(roads, turns):
         line = simplify(line)
         steps = np.diff(np.concatenate([[last], line]), axis=0)
         last = line[-1].astype(np.int64)
-        numbers += [what, names.setdefault(name, len(names)), len(line)]
+        numbers += [what & 0xFFFF, names.setdefault(name, len(names)), len(line)]
         numbers += np.where(steps < 0, -2 * steps - 1, 2 * steps).ravel().tolist()
     numbers.append(len(bans))
     for ban in bans:
         numbers += ban
     numbers.append(1)
+    limits = [(n, r[0] >> SPEED) for n, r in enumerate(roads) if r[0] >> SPEED]
+    numbers.append(len(limits))
+    before = 0
+    for n, most in limits:
+        numbers += [n - before, most]
+        before = n
+    numbers.append(len(spots))
+    last = (0, 0)
+    for kind, *spot in sorted(spots, key=lambda s: (s[1], s[2], s[0])):
+        numbers.append(kind)
+        numbers += [-2 * (a - b) - 1 if a < b else 2 * (a - b)
+                    for a, b in zip(spot, last)]
+        last = spot
     out = bytearray('MR1\n'.encode())
     # An empty line ends the names, so no name is a full stop.
     out += ''.join((n or '.') + '\n' for n in names).encode() + b'\n'
@@ -425,7 +487,7 @@ def write(folder, name, data, roads):
 
 def one_square(job):
     """Writes one square, and returns its larger roads."""
-    out, name, folder = job
+    out, name, folder, spots = job
     with open(os.path.join(folder, name + '.square'), 'rb') as file:
         roads, ends, turns = [], [], []
         while True:
@@ -440,14 +502,18 @@ def one_square(job):
     larger = [r for r in roads if r[0] & 15 <= MAIN]
     count = collections.Counter(e[:2] for e in ends)
     joined = join(roads, count)
-    entry = write(out, name, pack(joined, turns), len(joined))
+    entry = write(out, name, pack(joined, turns, spots), len(joined))
     return name, entry, larger, [e[:2] for e in ends if e[2] & 15 <= MAIN], turns
 
 
 def main():
     out, places, tags = sys.argv[1:4]
     with open(tags) as file:
-        tags = json.load(file)
+        more = json.load(file)
+    tags = more['ways']
+    spots = collections.defaultdict(list)
+    for spot in more['spots']:
+        spots[square(*spot[1:])].append(spot)
     area = [float(x) for x in sys.argv[4:8]] or [6, 68, 37.5, 97.5]
     with open(places) as file:
         known = {tuple(int(float(x) * 2) for x in n.split('_'))
@@ -521,7 +587,7 @@ def main():
         index, large, large_ends, bans = {}, [], [], []
         with context.Pool(os.cpu_count()) as pool:
             for name, entry, roads, ends, turns in pool.imap_unordered(
-                    one_square, [(out, n, folder) for n in names]):
+                    one_square, [(out, n, folder, spots[n]) for n in names]):
                 if entry:
                     index[name] = entry
                 large += roads
@@ -535,7 +601,8 @@ def main():
     print(len(index), 'files,', roads, 'roads,',
           sum(e[1] for e in index.values()), 'bytes, main', index['main'])
     # Far too few: better the list of last month than half a list.
-    if len(sys.argv) < 5 and (roads < 5_000_000 or len(tags) < 10_000):
+    if len(sys.argv) < 5 and (roads < 5_000_000 or len(tags) < 10_000
+                              or len(more['spots']) < 10_000):
         sys.exit('Too few roads found')
     with open(os.path.join(out, 'index.json'), 'w') as file:
         json.dump(dict(sorted(index.items())), file, separators=(',', ':'))
