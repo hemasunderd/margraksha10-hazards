@@ -33,3 +33,10 @@ The branch `places` holds lists of places in all of India, from
 `LICENSE-places.txt`). The app downloads them. The workflow **Places** makes
 them anew on the 26th of each month with `build_places.py`; nothing has to be
 done by hand. To start it earlier: **Actions**, **Places**, **Run workflow**.
+
+## Roads in India
+
+The branch `roads` holds the roads of all India, for finding the way and
+drawing the map without internet. © OpenStreetMap contributors, by way of
+Overture Maps (ODbL 1.0, see `LICENSE-roads.txt`). The workflow **Roads** makes
+them anew each month with `build_roads.py`, in the same way.
