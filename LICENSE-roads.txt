@@ -3,7 +3,8 @@ The .bin files are a database derived from OpenStreetMap.
 © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
 
 The roads come by way of Overture Maps (https://overturemaps.org), latest
-release at the time, and were shortened and filtered by build_roads.py, which
+release at the time, with street lights, smoothness and fords from the OpenStreetMap
+extract of Geofabrik (https://download.geofabrik.de), and were shortened and filtered by build_roads.py, which
 also describes the format.
 
 This derived database is made available under the Open Database License (ODbL)

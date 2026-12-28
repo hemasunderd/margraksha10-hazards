@@ -26,11 +26,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pyarrow numpy
+      - run: pip install pyarrow numpy osmium
       # Only squares with places in them are in India.
       - run: |
           curl -sSf -o places.json "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/places/index.json"
-          mkdir out && python3 -u build_roads.py out places.json
+          curl -sSfL --retry 5 --retry-all-errors -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+          python3 -u build_roads.py tags india.osm.pbf tags.json
+          rm india.osm.pbf
+          mkdir out && python3 -u build_roads.py out places.json tags.json
       - name: Replace the branch "roads"
         env:
           GH_TOKEN: ${{ github.token }}

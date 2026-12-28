@@ -2,8 +2,12 @@
 of OpenStreetMap (ODbL), so that the app can find a route and draw a map with
 no internet at all.
 
-    pip install pyarrow numpy
-    python3 build_roads.py FOLDER PLACES_INDEX [south west north east]
+    pip install pyarrow numpy osmium
+    python3 build_roads.py tags india-latest.osm.pbf tags.json
+    python3 build_roads.py FOLDER PLACES_INDEX tags.json [south west north east]
+
+Overture leaves out what OpenStreetMap knows of street lights, how smooth a
+road is and where water runs over it. The first command reads that.
 
 PLACES_INDEX is the index.json of build_places.py: its squares are India. In
 the folder come a file for each square of half a degree, main.bin with the
@@ -19,6 +23,7 @@ each is than the one before (x 100000; the first after the last of the road
 before). A signed number n is written 2n, or -2n - 1. Roads meet only at their
 ends. At the end the turns that are forbidden: how many, and for each the road
 and the next road, both x 2, + 1 if driven from its last point to its first.
+After that a 1 says that ROUGH, UNLIT and FORD were looked up.
 """
 
 import collections
@@ -47,6 +52,7 @@ KINDS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary',
 KIND = {k: i for i, k in enumerate(KINDS)}
 MAIN = 3  # The last kind in main.bin.
 LINK, ONEWAY, PRIVATE, UNPAVED, ROUND = 16, 32, 64, 128, 256
+ROUGH, UNLIT, FORD = 512, 1024, 2048
 COLUMNS = ['id', 'names', 'class', 'subclass', 'connectors', 'road_surface',
            'access_restrictions', 'prohibited_transitions', 'routes', 'geometry']
 DRIVES = {'car', 'motor_vehicle', 'vehicle'}
@@ -61,6 +67,32 @@ def bucket():
 @functools.lru_cache(16)
 def parquet(path):
     return pq.ParquetFile(bucket().open_input_file(path))
+
+
+def read_tags(source, target):
+    """What is special about the ways of OpenStreetMap, by their number."""
+    import osmium
+    found = {}
+    for way in osmium.FileProcessor(source, osmium.osm.WAY).with_filter(
+            osmium.filter.KeyFilter('highway')):
+        tag = way.tags.get
+        what = ((ROUGH if re.search('bad|horrible|impassable', tag('smoothness', ''))
+                 or tag('surface') in ('ground', 'earth', 'mud', 'sand') else 0)
+                | (UNLIT if tag('lit') == 'no' else 0)
+                | (FORD if tag('ford') in ('yes', 'stream') else 0))
+        if what:
+            found[way.id] = what
+    print(len(found), 'ways with more to say')
+    with open(target, 'w') as file:
+        json.dump(found, file)
+
+
+def way_of(sources):
+    """The number in "w123@4"."""
+    for s in sources or []:
+        number = re.match(r'w(\d+)', s['record_id'] or '')
+        if s['dataset'] == 'OpenStreetMap' and number:
+            return number[1]
 
 
 def square(lat, lng):
@@ -128,7 +160,7 @@ def points(wkb):
 def read(job):
     """Splits the roads of one part where they meet others."""
     path, group, folder, number, area = job
-    squares, wanted = SQUARES, WANTED
+    squares, wanted, tags = SQUARES, WANTED, TAGS
     table = parquet(path).read_row_group(
         group, columns=COLUMNS + ['subtype', 'bbox', 'sources'])
     low = [pc.struct_field(table['bbox'], n).to_numpy() for n in ('ymin', 'xmin')]
@@ -145,14 +177,15 @@ def read(job):
     roads = collections.defaultdict(list)
     ends = collections.defaultdict(list)
     turns, onward = [], {}
-    columns = [table[c].to_pylist() for c in COLUMNS]
+    columns = [table[c].to_pylist() for c in COLUMNS + ['sources']]
     for (ident, names, kind, sub, meets, surface, rules, bans, routes,
-         wkb) in zip(*columns):
+         wkb, sources) in zip(*columns):
         line, along = points(wkb)
         if line is None:
             continue
         kind = KIND[kind]
         name = label(names, routes, kind)
+        more = tags.get(way_of(sources), 0)
         at = sorted({(int(np.abs(along - c['at']).argmin()), c['connector_id'])
                      for c in meets or []})
         cuts = sorted({0, len(line) - 1, *(i for i, _ in at)})
@@ -168,7 +201,7 @@ def read(job):
                 continue
             if not forward:
                 part = part[::-1]
-            what = kind
+            what = kind | more
             if sub == 'link':
                 what |= LINK
             if forward != back:
@@ -371,6 +404,7 @@ def pack(roads, turns):
     numbers.append(len(bans))
     for ban in bans:
         numbers += ban
+    numbers.append(1)
     out = bytearray('MR1\n'.encode())
     # An empty line ends the names, so no name is a full stop.
     out += ''.join((n or '.') + '\n' for n in names).encode() + b'\n'
@@ -411,8 +445,10 @@ def one_square(job):
 
 
 def main():
-    out, places = sys.argv[1:3]
-    area = [float(x) for x in sys.argv[3:7]] or [6, 68, 37.5, 97.5]
+    out, places, tags = sys.argv[1:4]
+    with open(tags) as file:
+        tags = json.load(file)
+    area = [float(x) for x in sys.argv[4:8]] or [6, 68, 37.5, 97.5]
     with open(places) as file:
         known = {tuple(int(float(x) * 2) for x in n.split('_'))
                  for n in json.load(file) if '_' in n}
@@ -451,7 +487,7 @@ def main():
             print(len(parts), 'parts,', len(wanted), 'forbidden turns', flush=True)
         share = os.path.join(folder, 'share')
         with open(share, 'wb') as file:
-            pickle.dump((squares, wanted), file)
+            pickle.dump((squares, wanted, tags), file)
         with context.Pool(os.cpu_count(), begin, (share,)) as pool:
             jobs = [(*p, folder, n, area) for n, p in enumerate(parts)]
             total = 0
@@ -499,17 +535,20 @@ def main():
     print(len(index), 'files,', roads, 'roads,',
           sum(e[1] for e in index.values()), 'bytes, main', index['main'])
     # Far too few: better the list of last month than half a list.
-    if len(sys.argv) < 4 and roads < 5_000_000:
+    if len(sys.argv) < 5 and (roads < 5_000_000 or len(tags) < 10_000):
         sys.exit('Too few roads found')
     with open(os.path.join(out, 'index.json'), 'w') as file:
         json.dump(dict(sorted(index.items())), file, separators=(',', ':'))
 
 
 def begin(share):
-    global SQUARES, WANTED
+    global SQUARES, WANTED, TAGS
     with open(share, 'rb') as file:
-        SQUARES, WANTED = pickle.load(file)
+        SQUARES, WANTED, TAGS = pickle.load(file)
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1] == 'tags':
+        read_tags(*sys.argv[2:4])
+    else:
+        main()
