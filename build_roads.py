@@ -44,7 +44,7 @@ import pyarrow.parquet as pq
 
 KINDS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary',
          'unclassified', 'residential', 'living_street', 'service']
-KIND = {**{k: i for i, k in enumerate(KINDS)}, 'unknown': 5}
+KIND = {k: i for i, k in enumerate(KINDS)}
 MAIN = 3  # The last kind in main.bin.
 LINK, ONEWAY, PRIVATE, UNPAVED, ROUND = 16, 32, 64, 128, 256
 COLUMNS = ['id', 'names', 'class', 'subclass', 'connectors', 'road_surface',
@@ -130,14 +130,18 @@ def read(job):
     path, group, folder, number, area = job
     squares, wanted = SQUARES, WANTED
     table = parquet(path).read_row_group(
-        group, columns=COLUMNS + ['subtype', 'bbox'])
+        group, columns=COLUMNS + ['subtype', 'bbox', 'sources'])
     low = [pc.struct_field(table['bbox'], n).to_numpy() for n in ('ymin', 'xmin')]
     keep = (pc.is_in(table['class'], pa.array(list(KIND))).to_numpy()
             & pc.equal(table['subtype'], 'road').to_numpy()
             & (low[0] >= area[0]) & (low[1] >= area[1])
             & (low[0] < area[2]) & (low[1] < area[3]))
     subclass = pc.is_in(table['subclass'], pa.array(['driveway', 'parking_aisle']))
-    table = table.filter(pa.array(keep & ~subclass.to_numpy()))
+    # Overture adds links from others between streets of OpenStreetMap. Nobody
+    # checked them, and some cross open land or walls.
+    mapped = np.array([any(s['dataset'] == 'OpenStreetMap' for s in of or [])
+                       for of in table['sources'].to_pylist()], dtype=bool)
+    table = table.filter(pa.array(keep & mapped & ~subclass.to_numpy()))
     roads = collections.defaultdict(list)
     ends = collections.defaultdict(list)
     turns, onward = [], {}
