@@ -28,7 +28,7 @@ Your trips and the way they took, slow spots, parking spot, daily places, logged
 
 ### What is sent, and why
 
-Most directions and place names come from data saved on the phone. When the app does go online, it asks the free services listed below, and sends only what the question needs: a position or route for weather, roads and places nearby, the map area on screen, or the words you searched for. As with every website, they also see your internet address. No name or account goes along.
+Most directions and place names come from data saved on the phone. When the app does go online, it asks the free services listed below, and sends only what the question needs: a position or route for weather, traffic, roads and places nearby, the map area on screen, or the words you searched for. As with every website, they also see your internet address. No name or account goes along.
 
 ### Speech
 
@@ -64,6 +64,7 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 - Shared map links: Google Maps (maps.app.goo.gl)
 - Ask Gemini (outside app): Google (gemini.google.com)
 - Weather and rain: Open-Meteo (api.open-meteo.com)
+- Police alerts and bus speeds: reclaim.city (api.reclaim.city)
 - Air quality: Open-Meteo (air-quality-api.open-meteo.com)
 - News: Google News (news.google.com)
 - Holidays: Google's public calendar for India (calendar.google.com)
@@ -109,6 +110,10 @@ Open-Meteo.com, under CC BY 4.0
 ### Official warnings
 
 SACHET, National Disaster Management Authority
+
+### Live traffic
+
+Bus speeds by reclaim.city, under CC BY 4.0, from the live tracking of TGSRTC, APSRTC, BMTC, MTC, DTC, BEST, PMPML and other bus operators; alerts by the traffic police of each city. api.reclaim.city/docs
 
 ### Stories and answers
 
