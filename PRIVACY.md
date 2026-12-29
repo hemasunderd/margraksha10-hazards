@@ -6,7 +6,7 @@ Updated 29 December 2026
 
 ### Location
 
-To show the way and warn you of hazards. During a drive this goes on while the screen is off or another app is open, with a notification. It stops when you stop the drive.
+To show you on the map while the app is open, show the way and warn you of hazards. During a drive this goes on while the screen is off or another app is open, with a notification. It stops when you stop the drive.
 
 ### Microphone
 
