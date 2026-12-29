@@ -54,6 +54,32 @@ The app is for people who may drive, not for children.
 
 Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is public, so leave out private details.
 
+## Services it may ask
+
+- Directions: OSRM (router.project-osrm.org)
+- Directions (backup): FOSSGIS (routing.openstreetmap.de)
+- Map: OpenFreeMap (tiles.openfreemap.org)
+- Destinations and area names: OpenStreetMap Nominatim (nominatim.openstreetmap.org)
+- Place search: Photon (photon.komoot.io)
+- Shared map links: Google Maps (maps.app.goo.gl)
+- Ask Gemini (outside app): Google (gemini.google.com)
+- Weather and rain: Open-Meteo (api.open-meteo.com)
+- Air quality: Open-Meteo (air-quality-api.open-meteo.com)
+- News: Google News (news.google.com)
+- Holidays: Google's public calendar for India (calendar.google.com)
+- Currency: Frankfurter (api.frankfurter.dev)
+- Official warnings: SACHET, by the disaster authority NDMA (sachet.ndma.gov.in)
+- Heights for descents: Terrain Tiles (s3.amazonaws.com)
+- Stories in Telugu: Wikipedia (te.wikipedia.org)
+- Stories in Hindi: Wikipedia (hi.wikipedia.org)
+- Worth a visit: Wikivoyage (en.wikivoyage.org)
+- Radio: Radio Browser (de1.api.radio-browser.info)
+- Podcast search: Apple Podcasts (itunes.apple.com)
+- Free AI answers: Pollinations (text.pollinations.ai)
+- General questions: Wikipedia (en.wikipedia.org)
+- Quick answers: DuckDuckGo (api.duckduckgo.com)
+- Shared hazards: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
+
 ## Who made the data
 
 ### Map, roads and towns
