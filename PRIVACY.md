@@ -24,7 +24,7 @@ MargRaksha10 has no accounts, no advertising and no tracking. Its maker runs no 
 
 ### What stays on your phone
 
-Your trips, slow spots, parking spot, daily places, logged hazards, vehicle details, emergency contact and settings. They are not backed up online. Clear the app storage in the phone settings, or uninstall the app, to delete all of it.
+Your trips and the way they took, slow spots, parking spot, daily places, logged hazards, vehicle details, emergency contact and settings. They are not backed up online. Clear the app storage in the phone settings, or uninstall the app, to delete all of it.
 
 ### What is sent, and why
 
