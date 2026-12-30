@@ -18,7 +18,8 @@ usually within about five minutes of the commit.
 ## Reports without an account
 
 Drivers can also send hazards from the app without an account. The workflow
-**Reports** collects them about every 20 minutes and lists them in
+**Reports** collects them when GitHub starts it, which can take hours (to start it
+at once: **Actions**, **Reports**, **Run workflow**), and lists them in
 `Reported_Hazards.csv` on the branch `reports`, which the app reads too. They
 need no approval, so only the kind of hazard, its place and the day are taken,
 never free text, and each runs out by itself: accidents after a day, potholes

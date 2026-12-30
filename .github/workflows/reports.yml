@@ -9,7 +9,8 @@ on:
     branches: [main]
     paths: [collect_reports.py, .github/workflows/reports.yml]
   schedule:
-    - cron: '7,27,47 * * * *'
+    # GitHub starts these late, and leaves some out when it is busy.
+    - cron: '13,43 * * * *'
 
 permissions:
   contents: write
