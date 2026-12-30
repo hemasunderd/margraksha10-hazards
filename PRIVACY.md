@@ -40,7 +40,15 @@ A question that nothing else can answer is sent as text to Pollinations, a free 
 
 ### What you choose to share
 
-Reporting hazards opens a public page on GitHub with the places and times you logged. Anyone can read it, along with your GitHub name, once you press submit. SOS and Share My Trip open a message with your location, which goes only to whom you send it.
+SOS and Share My Trip open a message with your location, which goes only to whom you send it.
+
+### Hazards you send
+
+Send to All Drivers makes the kind of hazard, its exact place and the day public, for anyone to see. Your words, name and phone are not in it, and nothing ties two of your reports together. It goes through public relays that others run, which see your internet address and the time. It cannot be taken back, but runs out by itself. It happens only when you press it, or switch on Send My Hazards to All Drivers. Report on GitHub opens a public page there with your words too, and shows your GitHub name.
+
+### Live trips
+
+Only when you choose Let Family Follow Live: where you are, where you are going, when you should arrive and whether you asked for help. It is locked on your phone, and the key is only in the link you send. The relays that pass it on cannot read it, but see your internet address. Anyone who gets the link can follow, so send it only to people you trust. Relays are given only the latest place, and asked to drop it after six hours. When you arrive or end it, the place is replaced by a note without one. Each trip has a new link. A relay that breaks the rules could keep locked notes.
 
 ### Android Auto
 
@@ -74,6 +82,10 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 - Heights for descents: Terrain Tiles (s3.amazonaws.com)
 - Stories in Telugu: Wikipedia (te.wikipedia.org)
 - Stories in Hindi: Wikipedia (hi.wikipedia.org)
+- Stories in Tamil: Wikipedia (ta.wikipedia.org)
+- Stories in Kannada: Wikipedia (kn.wikipedia.org)
+- Stories in Marathi: Wikipedia (mr.wikipedia.org)
+- Stories in Bengali: Wikipedia (bn.wikipedia.org)
 - Worth a visit: Wikivoyage (en.wikivoyage.org)
 - Radio: Radio Browser (de1.api.radio-browser.info)
 - Podcast search: Apple Podcasts (itunes.apple.com)
@@ -81,6 +93,12 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 - General questions: Wikipedia (en.wikipedia.org)
 - Quick answers: DuckDuckGo (api.duckduckgo.com)
 - Shared hazards: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
+- Page for a live trip: hemasunderd/margraksha10-hazards (hemasunderd.github.io)
+- Relay of what you share: Damus (relay.damus.io)
+- Relay of what you share: nos.lol (nos.lol)
+- Relay of what you share: Primal (relay.primal.net)
+- Relay of what you share: nostr.mom (nostr.mom)
+- Relay of what you share: offchain.pub (offchain.pub)
 
 ## Who made the data
 
