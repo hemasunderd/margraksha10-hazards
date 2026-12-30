@@ -1,0 +1,210 @@
+{
+  "made": "2026-12-30",
+  "files": [
+    {
+      "name": "6_44_25",
+      "bytes": 1541,
+      "sha256": "4d97b57c08c95a725e070dafcfce2845a46d04747ef264122285fcbed9a1d273",
+      "tiles": 3
+    },
+    {
+      "name": "6_44_26",
+      "bytes": 7714226,
+      "sha256": "90ae01dacd8b522425f1a09bdab3e25c1730c8c8854ea8305955e7154b6af044",
+      "tiles": 19168
+    },
+    {
+      "name": "6_44_27",
+      "bytes": 68438683,
+      "sha256": "8f0f719fa1c5319898f2335958966eb12a58b16977e271cf19aed83241d95ada",
+      "tiles": 69509
+    },
+    {
+      "name": "6_44_28",
+      "bytes": 38949786,
+      "sha256": "c89e1444aa3c5e8ed770f16661095f95bab1eedd9c464879890ef08eb36c0d5c",
+      "tiles": 84994
+    },
+    {
+      "name": "6_44_29",
+      "bytes": 1151817,
+      "sha256": "189126decd8b8be96b465924c7489f49070bc72a991da7b8f63415163178be26",
+      "tiles": 85120
+    },
+    {
+      "name": "6_44_30",
+      "bytes": 1345533,
+      "sha256": "55e7834ae67e4d8e19c940dadadb6f144e2466ac1fefffe7d86a39cbae463d29",
+      "tiles": 81161
+    },
+    {
+      "name": "6_45_25",
+      "bytes": 63093802,
+      "sha256": "62e8cac827afb4d5318234cfd488cfda0502100f693419dc9efa3f379b602d32",
+      "tiles": 45718
+    },
+    {
+      "name": "6_45_26",
+      "bytes": 220446899,
+      "sha256": "2de9398b0e35a3a0a8d116a5bc19a1ec7c58903286be685879108d8bd1ff2746",
+      "tiles": 80002
+    },
+    {
+      "name": "6_45_27",
+      "bytes": 182082002,
+      "sha256": "7bce2a1ef80a7c8c6c7df291a5ae06f1942e55c8f715dfd25dedf07bc181b068",
+      "tiles": 87117
+    },
+    {
+      "name": "6_45_28",
+      "bytes": 209028730,
+      "sha256": "3c5c05d5e62d9107ad00091678ad14f5407a3106e856b382ff2e98a9ec47d2f1",
+      "tiles": 87201
+    },
+    {
+      "name": "6_45_29",
+      "bytes": 240295216,
+      "sha256": "9f255902032d6bfe600364a26d57013c20b233d7307445205442e098422f5658",
+      "tiles": 87337
+    },
+    {
+      "name": "6_45_30",
+      "bytes": 139693564,
+      "sha256": "15a95ed9cc61ec2d0cc3329c62cb3e95c6c5bd56528fa971bf0ec22b4bd3f5c7",
+      "tiles": 83293
+    },
+    {
+      "name": "6_46_25",
+      "bytes": 2118297,
+      "sha256": "9e28e990ff56e5ca7902abf905ad98d94c906dae05770376f8daf4da11b9fb6a",
+      "tiles": 3635
+    },
+    {
+      "name": "6_46_26",
+      "bytes": 71429871,
+      "sha256": "4076c416a6b0aab29178e79ab89fc96d7b613420a496478b3ce5deca73f14789",
+      "tiles": 33808
+    },
+    {
+      "name": "6_46_27",
+      "bytes": 161769674,
+      "sha256": "fe16b8d95dbf6e33891105a7755ef2b5cb4172e8618dcf8f13275ace05d7cabb",
+      "tiles": 85873
+    },
+    {
+      "name": "6_46_28",
+      "bytes": 179127763,
+      "sha256": "dc6c659df8e2f371ded976af6391ebdd5d807292a63db4965e858412df0ac2be",
+      "tiles": 86996
+    },
+    {
+      "name": "6_46_29",
+      "bytes": 98008590,
+      "sha256": "53329e47da6182984952b4e7f2baaf9eb512f4f849617cb407732bf2e716f374",
+      "tiles": 87359
+    },
+    {
+      "name": "6_46_30",
+      "bytes": 23112161,
+      "sha256": "f010c0bd0e23a8d933f98b86ced79b903f5758b72dcd2c7eacf018253a506000",
+      "tiles": 68954
+    },
+    {
+      "name": "6_47_26",
+      "bytes": 7703053,
+      "sha256": "04fd14ea62a1c5dc7bbad017a6e2e7b6055b7a7c833d201ed96df0d60ca4dbb8",
+      "tiles": 4081
+    },
+    {
+      "name": "6_47_27",
+      "bytes": 180326879,
+      "sha256": "4ed29d7acd6d3059c97a9d6a7a95766ae92f68d04e0d4d27417bd34e6681e4b4",
+      "tiles": 68621
+    },
+    {
+      "name": "6_47_28",
+      "bytes": 27672024,
+      "sha256": "c802f85569dcd4c29c94b4b68bd84c98e3bc3623d5f947c528dd85a88387d20c",
+      "tiles": 86744
+    },
+    {
+      "name": "6_47_29",
+      "bytes": 1295244,
+      "sha256": "cdcc67e82b14dc351f604e451c7032f724fad481106d6675bfdb0e870ca40ad5",
+      "tiles": 87360
+    },
+    {
+      "name": "6_47_30",
+      "bytes": 1001871,
+      "sha256": "3264b694675be63525e582d9940277c8e7c16385a33b59d6fc3751d92bf6b6a3",
+      "tiles": 83296
+    },
+    {
+      "name": "6_48_26",
+      "bytes": 22328521,
+      "sha256": "465bcabb852abc63d178a784a9f0707748567cb79f4fd1cf11c0dd4fad6dd9ed",
+      "tiles": 21195
+    },
+    {
+      "name": "6_48_27",
+      "bytes": 85231987,
+      "sha256": "d539ed1dfc01fa479a82d201174c8c172e373400004a1258cb3032002250bfa4",
+      "tiles": 52851
+    },
+    {
+      "name": "6_48_28",
+      "bytes": 2235418,
+      "sha256": "123e0b830f4c7bb395040b80c29c3d52d30a23cf497608c7256ff681ea60d64e",
+      "tiles": 55911
+    },
+    {
+      "name": "6_48_29",
+      "bytes": 4078655,
+      "sha256": "803d59c1a325a2314d44a455647cd44f8e75327f916694022f7f7d3a5a3d7352",
+      "tiles": 84542
+    },
+    {
+      "name": "6_48_30",
+      "bytes": 2238671,
+      "sha256": "bed40b5c0d2fec0f0582cc3c069f73e4c17b640c7748afefc4fa79dac3b0840c",
+      "tiles": 83295
+    },
+    {
+      "name": "6_49_26",
+      "bytes": 5820474,
+      "sha256": "a3df34dd753d9dbb7a15ea613d23ffcf3fb2cd9e89a47096e615f9f2cbd12772",
+      "tiles": 10527
+    },
+    {
+      "name": "6_49_27",
+      "bytes": 263128,
+      "sha256": "46275b32567c8c6320378c80b0ff0af2e2f68dc10db30356b352dd6949a6cb7e",
+      "tiles": 4428
+    },
+    {
+      "name": "6_49_28",
+      "bytes": 75645,
+      "sha256": "cf9592ace86e7eefb137ea09cd9c22db563ee89e794e15ae4e1b8fb7744edc78",
+      "tiles": 785
+    },
+    {
+      "name": "6_49_29",
+      "bytes": 380075,
+      "sha256": "b4c8f74bb19d3c2680ac0723e4663a113d6b91ef50c735780856198e55bdf47d",
+      "tiles": 27170
+    },
+    {
+      "name": "6_49_30",
+      "bytes": 324093,
+      "sha256": "3a7d6b86fa659c3f75cc9b9226a99c5a5ca93f0b6916fba60f03aa34d073474a",
+      "tiles": 26752
+    },
+    {
+      "name": "base",
+      "bytes": 10765229,
+      "sha256": "c669b2988442656e4d9017eda14e4f8e33f63d08226c14d31a1e661a5ea3d053",
+      "tiles": 622
+    }
+  ],
+  "base": "https://github.com/hemasunderd/margraksha10-hazards/releases/download/map-2026-12-30-2"
+}
