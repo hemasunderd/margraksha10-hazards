@@ -8,6 +8,10 @@ Updated 29 December 2026
 
 To show you on the map while the app is open, show the way and warn you of hazards. During a drive this goes on while the screen is off or another app is open, with a notification. It stops when you stop the drive.
 
+### Notification access
+
+Only if you ask for the name of the music app and the song. Android ties the two together. The app does not read notifications, and the names stay on your phone.
+
 ### Microphone
 
 To hear your questions, and "Hey Marg" during a drive if you leave it on. The phone itself listens for the name; that sound is not saved or sent.
@@ -24,7 +28,7 @@ MargRaksha10 has no accounts, no advertising and no tracking. Its maker runs no 
 
 ### What stays on your phone
 
-Your trips and the way they took, fuel fills, slow spots, parking spot, daily places, logged hazards, vehicle details, emergency contact and settings. They are not backed up online. Clear the app storage in the phone settings, or uninstall the app, to delete all of it.
+Your trips and the way they took, fuel fills, slow spots, parking spot, daily places, logged hazards, vehicle details, the FASTag balance you enter, emergency contact and settings. They are not backed up online. Clear the app storage in the phone settings, or uninstall the app, to delete all of it.
 
 ### What is sent, and why
 
