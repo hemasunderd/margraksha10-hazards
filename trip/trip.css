@@ -10,6 +10,7 @@ p:empty, h1:empty { display: none; }
 #arrive { font-size: 1.15rem; font-weight: 700; color: #3ddc84; }
 #seen, #note { color: #a9b0bd; font-size: .95rem; }
 #seen.old { color: #ffc83d; }
+.good #title { color: #3ddc84; }
 .help #title { color: #ff6b5e; }
 .bare #map { display: none; }
 .bare #card { position: static; min-height: 100%; border-radius: 0; padding-top: 3rem; }

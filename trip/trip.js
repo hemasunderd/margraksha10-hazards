@@ -27,6 +27,7 @@ const sockets = new Map();
 
 function plain(title, note = '') {
   document.body.classList.add('bare');
+  document.body.classList.remove('help');
   show('title', title); show('note', note);
   for (const id of ['arrive', 'where', 'seen']) show(id, '');
 }
@@ -48,6 +49,7 @@ function draw() {
     return;
   }
   if (news.end) {
+    document.body.classList.toggle('good', news.end === 'arrived');
     plain(say(news.end === 'arrived' ? 'arrived' : 'ended'), clock(news.t));
     return;
   }
