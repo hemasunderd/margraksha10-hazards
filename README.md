@@ -17,10 +17,12 @@ usually within about five minutes of the commit.
 
 ## Reports without an account
 
-Drivers can also send hazards from the app without an account. The workflow
+Drivers can also send hazards from the app without an account. Phones read these
+from public relays by themselves. The workflow
 **Reports** collects them when GitHub starts it, which can take hours (to start it
 at once: **Actions**, **Reports**, **Run workflow**), and lists them in
-`Reported_Hazards.csv` on the branch `reports`, which the app reads too. They
+`Reported_Hazards.csv` on the branch `reports`, which the app reads too, and
+where wrong ones can be taken out. They
 need no approval, so only the kind of hazard, its place and the day are taken,
 never free text, and each runs out by itself: accidents after a day, potholes
 after 90 days. To take a wrong one out, delete its row on that branch; it does

@@ -28,7 +28,7 @@ DAYS = {
     'Open manhole': 60, 'Pothole': 90, 'Broken road': 90, 'Rough Bump': 90,
     'Bad road': 90, 'Speed Breaker': 730,
 }
-KEEP_NOTES_DAYS = 14   # As long as the app asks relays to keep them.
+KEEP_NOTES_DAYS = 90   # As long as the app asks relays to keep them.
 SAME_M = 80            # Closer reports of one kind are one hazard.
 MOST_NEW, MOST = 300, 5000
 COLUMNS = ['Road_Area', 'Issue', 'Vehicle_Affected', 'Safe_Alternative',

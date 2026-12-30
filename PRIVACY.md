@@ -44,7 +44,7 @@ SOS and Share My Trip open a message with your location, which goes only to whom
 
 ### Hazards you send
 
-Send to All Drivers makes the kind of hazard, its exact place and the day public, for anyone to see. Your words, name and phone are not in it, and nothing ties two of your reports together. It goes through public relays that others run, which see your internet address and the time. It cannot be taken back, but runs out by itself. It happens only when you press it, or switch on Send My Hazards to All Drivers. Report on GitHub opens a public page there with your words too, and shows your GitHub name.
+Send to All Drivers makes the kind of hazard, its exact place and the day public, for anyone to see. Your words, name and phone are not in it, and nothing ties two of your reports together. It goes through public relays that others run, which see your internet address and the time. It cannot be taken back, but runs out by itself. To warn you, the app also asks those relays for the reports of others, without saying where you are. Sending happens only when you press it, or switch on Send My Hazards to All Drivers. Report on GitHub opens a public page there with your words too, and shows your GitHub name.
 
 ### Live trips
 
