@@ -1,0 +1,74 @@
+# Makes the detailed map of India anew each month, for the app to download.
+# The files are in a release, as they are large; the branch "map" holds the
+# list of the latest ones.
+name: Map
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build_map.py, .github/workflows/map.yml]
+  schedule:
+    - cron: '37 20 27 * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: map
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Draw India with Planetiler
+        # Without borders: what is official differs between countries.
+        run: |
+          free -g; df -h .
+          curl -sSfL --retry 5 -o planetiler.jar https://github.com/onthegomap/planetiler/releases/latest/download/planetiler.jar
+          java -Xmx11g -jar planetiler.jar --download --area=india \
+            --languages=en,hi,te,ta,kn,mr,bn --exclude_layers=boundary \
+            --maxzoom=14 --output=india.mbtiles
+          rm -rf data/sources data/tmp planetiler.jar
+          ls -la india.mbtiles; df -h .
+      - run: python3 -u build_map.py india.mbtiles out && rm india.mbtiles
+      - name: Publish
+        run: |
+          tag="map-$(date -u +%Y-%m-%d)-$GITHUB_RUN_NUMBER"
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag"
+          jq --arg base "$base" '.base = $base' out/index.json > index.json
+          rm out/index.json
+          gh release create "$tag" --title "Map of India, $(date -u +%Y-%m)" \
+            --notes-file LICENSE-map.txt --latest=false
+          for f in out/*.map; do
+            for try in 1 2 3; do
+              gh release upload "$tag" "$f" --clobber && break
+              [ $try = 3 ] && exit 1
+              sleep 20
+            done
+          done
+          mkdir list && cp index.json list/ && cp LICENSE-map.txt list/LICENSE.txt
+          cd list
+          git init -q -b map
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Map of $(date -u +%Y-%m)"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" map
+          cd ..
+          # Downloads under way may still need the one before.
+          gh release list --limit 50 --json tagName,createdAt \
+            --jq '[.[]|select(.tagName|startswith("map-"))]|sort_by(.createdAt)|reverse|.[2:][].tagName' |
+            while read -r old; do gh release delete "$old" --yes --cleanup-tag; done
+      - name: Keep the schedule on
+        # GitHub turns it off after 60 days without other activity.
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/map.yml/enable"

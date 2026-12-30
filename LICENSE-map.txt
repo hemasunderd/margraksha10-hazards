@@ -1,0 +1,10 @@
+The map files in the releases of this repository
+
+Map data (c) OpenStreetMap contributors, available under the Open Database
+License (ODbL) 1.0: https://www.openstreetmap.org/copyright
+These files are a derivative database, offered under the same licence.
+
+Map tiles follow the OpenMapTiles schema, (c) OpenMapTiles, CC-BY 4.0:
+https://openmaptiles.org/ and are made with Planetiler (Apache 2.0):
+https://github.com/onthegomap/planetiler
+Also contains Natural Earth data (public domain).

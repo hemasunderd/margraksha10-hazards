@@ -40,3 +40,10 @@ The branch `roads` holds the roads of all India, for finding the way and
 drawing the map without internet. © OpenStreetMap contributors, by way of
 Overture Maps (ODbL 1.0, see `LICENSE-roads.txt`). The workflow **Roads** makes
 them anew each month with `build_roads.py`, in the same way.
+
+## Detailed map of India
+
+The releases named `map-…` hold the detailed map of all India, for the app to
+save on the phone when the driver asks for it. © OpenMapTiles © OpenStreetMap
+contributors (see `LICENSE-map.txt`). The branch `map` lists the latest files.
+The workflow **Map** makes them anew each month with `build_map.py`.
