@@ -15,6 +15,21 @@ Everything here is public, including the exact place and time of each report.
 Phones pick it up the next time the app opens or a drive starts with internet,
 usually within about five minutes of the commit.
 
+## Reports without an account
+
+Drivers can also send hazards from the app without an account. The workflow
+**Reports** collects them about every 20 minutes and lists them in
+`Reported_Hazards.csv` on the branch `reports`, which the app reads too. They
+need no approval, so only the kind of hazard, its place and the day are taken,
+never free text, and each runs out by itself: accidents after a day, potholes
+after 90 days. To take a wrong one out, delete its row on that branch; it does
+not come back.
+
+## Live trips
+
+The branch `gh-pages` holds the page where family follows a drive that was
+shared live from the app. It keeps nothing.
+
 ## When a road is repaired
 
 Change `Active` to `Resolved` in its row. Do not empty the list: phones keep

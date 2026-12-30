@@ -1,0 +1,54 @@
+# Collects the hazards that drivers sent without an account, for the app to
+# read. The list is on the branch "reports". Rows removed or marked "Resolved"
+# there by hand stay so.
+name: Reports
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [collect_reports.py, .github/workflows/reports.yml]
+  schedule:
+    - cron: '7,27,47 * * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: reports
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q websockets==17.0 coincurve==21.0.0
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          curl -sSf --retry 5 -o places.json "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/places/index.json"
+          if git ls-remote --exit-code --heads "$from" reports > /dev/null; then
+            git clone -q --depth 1 -b reports "$from" list
+          else
+            git init -q -b reports list
+          fi
+          python3 -u collect_reports.py list places.json
+          cd list
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Reports of $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q "$from" reports
+      - name: Keep the schedule on
+        # GitHub turns it off after 60 days without other activity.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/reports.yml/enable"
