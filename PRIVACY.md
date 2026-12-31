@@ -36,7 +36,7 @@ Your phone's own speech service turns your questions into text. Depending on you
 
 ### AI answers
 
-A question that nothing else can answer is sent as text to Pollinations, a free AI service. Do not say anything private in it. Turn off Free AI Answers under Talk & Safety Controls to stop this. Ask Gemini opens Google outside this app.
+A question that nothing else can answer is sent as text to Pollinations, a free AI service. Do not say anything private in it. Turn off Free AI Answers under Talk & Safety Controls to stop this. The small and the large AI that you can download run on this phone: your words do not leave it for them. Ask Gemini, or choosing Gemini under Who Answers My Questions, opens Google outside this app, where its own privacy policy applies.
 
 ### What you choose to share
 
@@ -90,6 +90,8 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 - Radio: Radio Browser (de1.api.radio-browser.info)
 - Podcast search: Apple Podcasts (itunes.apple.com)
 - Free AI answers: Pollinations (text.pollinations.ai)
+- Small AI, to download: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
+- Large AI, to download: Hugging Face (huggingface.co)
 - General questions: Wikipedia (en.wikipedia.org)
 - Photos of places: Wikimedia (thumb.wikimedia.org)
 - Photos of places: Wikimedia (upload.wikimedia.org)
@@ -151,3 +153,7 @@ Radio Browser
 ### Hearing "Hey Marg"
 
 openWakeWord and Google, under the Apache License 2.0; trained with FLEURS and Speech Commands, under CC BY 4.0
+
+### AI on the phone, if downloaded
+
+Small: multilingual-e5-small by Microsoft, under the MIT licence. Large: Gemma 4 by Google, run by LiteRT-LM, both under the Apache License 2.0
