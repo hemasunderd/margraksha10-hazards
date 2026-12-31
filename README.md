@@ -52,6 +52,13 @@ The branch `places` holds lists of places in all of India, from
 them anew on the 26th of each month with `build_places.py`; nothing has to be
 done by hand. To start it earlier: **Actions**, **Places**, **Run workflow**.
 
+## Traffic
+
+The branch `traffic` holds how fast the buses of some cities went lately:
+"[Live bus data](https://reclaim.city), via reclaim.city", under CC BY 4.0. The
+workflow **Traffic** asks for them twice an hour with `collect_traffic.py`, and
+the app reads them here, so that no phone has to tell where it is.
+
 ## Roads in India
 
 The branch `roads` holds the roads of all India, for finding the way and

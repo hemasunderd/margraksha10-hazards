@@ -1,0 +1,45 @@
+# Reads the bus speeds of some cities for the app, onto the branch "traffic".
+name: Traffic
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [collect_traffic.py, .github/workflows/traffic.yml]
+  schedule:
+    # GitHub starts these late, and leaves some out when it is busy.
+    - cron: '4,34 * * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: traffic
+
+jobs:
+  traffic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: python3 -u collect_traffic.py out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp LICENSE-traffic.txt out/LICENSE.txt
+          cd out
+          # Only the latest is kept, or the repository would grow every day.
+          git init -q -b traffic
+          git add -A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Bus speeds of $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" traffic
+      - name: Keep the schedule on
+        # GitHub turns it off after 60 days without other activity.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/traffic.yml/enable"

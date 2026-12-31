@@ -1,6 +1,6 @@
 # MargRaksha10 privacy policy
 
-Updated 29 December 2026
+Updated 31 December 2026
 
 ## Permissions
 
@@ -28,7 +28,7 @@ Your trips and the way they took, fuel fills, slow spots, parking spot, daily pl
 
 ### What is sent, and why
 
-Most directions and place names come from data saved on the phone. When the app does go online, it asks the free services listed below, and sends only what the question needs: a position or route for weather, traffic, roads and places nearby, the map area on screen, or the words you searched for. As with every website, they also see your internet address. No name or account goes along.
+Most directions and place names come from data saved on the phone. When the app does go online, it asks the free services listed below, and sends only what the question needs: a position or route for weather, roads and places nearby, the map area on screen, or the subject of a question. Places you search for, and routes, are worked out on the phone. As with every website, they also see your internet address. No name or account goes along.
 
 ### Speech
 
@@ -36,7 +36,7 @@ Your phone's own speech service turns your questions into text. Depending on you
 
 ### AI answers
 
-A question that nothing else can answer is sent as text to Pollinations, a free AI service. Do not say anything private in it. Turn off Free AI Answers under Talk & Safety Controls to stop this. The small and the large AI that you can download run on this phone: your words do not leave it for them. Ask Gemini, or choosing Gemini under Who Answers My Questions, opens Google outside this app, where its own privacy policy applies.
+The small and the large AI that you can download run on this phone: your words do not leave it for them. No AI online is used. They can be wrong.
 
 ### What you choose to share
 
@@ -64,21 +64,12 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 
 ## Services it may ask
 
-- Directions: OSRM (router.project-osrm.org)
-- Directions (backup): FOSSGIS (routing.openstreetmap.de)
 - Map: OpenFreeMap (tiles.openfreemap.org)
 - Detailed map of India: OpenStreetMap (raw.githubusercontent.com)
-- Destinations and area names: OpenStreetMap Nominatim (nominatim.openstreetmap.org)
-- Place search: Photon (photon.komoot.io)
-- Shared map links: Google Maps (maps.app.goo.gl)
-- Ask Gemini (outside app): Google (gemini.google.com)
 - Weather and rain: Open-Meteo (api.open-meteo.com)
-- Police alerts and bus speeds: reclaim.city (api.reclaim.city)
+- Bus speeds, by reclaim.city: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
 - Air quality: Open-Meteo (air-quality-api.open-meteo.com)
-- News: Google News (news.google.com)
-- Holidays: Google's public calendar for India (calendar.google.com)
 - Currency: Frankfurter (api.frankfurter.dev)
-- Official warnings: SACHET, by the disaster authority NDMA (sachet.ndma.gov.in)
 - Heights for descents: Terrain Tiles (s3.amazonaws.com)
 - Stories in Telugu: Wikipedia (te.wikipedia.org)
 - Stories in Hindi: Wikipedia (hi.wikipedia.org)
@@ -87,15 +78,11 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 - Stories in Marathi: Wikipedia (mr.wikipedia.org)
 - Stories in Bengali: Wikipedia (bn.wikipedia.org)
 - Worth a visit: Wikivoyage (en.wikivoyage.org)
-- Radio: Radio Browser (de1.api.radio-browser.info)
-- Podcast search: Apple Podcasts (itunes.apple.com)
-- Free AI answers: Pollinations (text.pollinations.ai)
 - Small AI, to download: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
 - Large AI, to download: Hugging Face (huggingface.co)
 - General questions: Wikipedia (en.wikipedia.org)
 - Photos of places: Wikimedia (thumb.wikimedia.org)
 - Photos of places: Wikimedia (upload.wikimedia.org)
-- Quick answers: DuckDuckGo (api.duckduckgo.com)
 - Shared hazards: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
 - Page for a live trip: hemasunderd/margraksha10-hazards (hemasunderd.github.io)
 - Relay of what you share: Damus (relay.damus.io)
@@ -118,37 +105,25 @@ OpenFreeMap © OpenMapTiles
 
 Overture Maps Foundation, under CDLA Permissive 2.0. overturemaps.org
 
-### Directions online
-
-Project OSRM and FOSSGIS
-
-### Place search online
-
-Nominatim, and Photon by komoot
-
 ### Weather and air
 
 Open-Meteo.com, under CC BY 4.0
 
-### Official warnings
-
-SACHET, National Disaster Management Authority
-
 ### Live traffic
 
-Bus speeds by reclaim.city, under CC BY 4.0, from the live tracking of TGSRTC, APSRTC, BMTC, MTC, DTC, BEST, PMPML and other bus operators; alerts by the traffic police of each city. api.reclaim.city/docs
+Bus speeds by reclaim.city, under CC BY 4.0, from the live tracking of TGSRTC, APSRTC, BMTC, MTC, DTC, BEST, PMPML and other bus operators. reclaim.city
 
 ### Stories and answers
 
-Wikipedia and Wikivoyage, under CC BY-SA 4.0; DuckDuckGo
+Wikipedia and Wikivoyage, under CC BY-SA 4.0
 
 ### Heights
 
 Terrain Tiles by Mapzen, with data of SRTM and others
 
-### Radio
+### Holidays
 
-Radio Browser
+The Python package "holidays", under the MIT licence
 
 ### Hearing "Hey Marg"
 
