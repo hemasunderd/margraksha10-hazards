@@ -8,10 +8,6 @@ Updated 29 December 2026
 
 To show you on the map while the app is open, show the way and warn you of hazards. During a drive this goes on while the screen is off or another app is open, with a notification. It stops when you stop the drive.
 
-### Notification access
-
-Only if you ask for the name of the music app and the song. Android ties the two together. The app does not read notifications, and the names stay on your phone.
-
 ### Microphone
 
 To hear your questions, and "Hey Marg" during a drive if you leave it on. The phone itself listens for the name; that sound is not saved or sent.
