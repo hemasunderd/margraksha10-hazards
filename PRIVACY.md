@@ -91,6 +91,8 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 - Podcast search: Apple Podcasts (itunes.apple.com)
 - Free AI answers: Pollinations (text.pollinations.ai)
 - General questions: Wikipedia (en.wikipedia.org)
+- Photos of places: Wikimedia (thumb.wikimedia.org)
+- Photos of places: Wikimedia (upload.wikimedia.org)
 - Quick answers: DuckDuckGo (api.duckduckgo.com)
 - Shared hazards: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
 - Page for a live trip: hemasunderd/margraksha10-hazards (hemasunderd.github.io)
