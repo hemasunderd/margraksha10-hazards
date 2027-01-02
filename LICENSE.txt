@@ -1,0 +1,12 @@
+The weather files are made by collect_weather.py and may be used by anyone, also
+commercially, with this credit:
+
+Weather: contains modified ECMWF open data, (c) European Centre for Medium-Range
+Weather Forecasts (ECMWF), www.ecmwf.int, under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+ECMWF does not accept any liability for errors or omissions in the data, their
+availability, or for any loss or damage arising from their use.
+
+Visibility, dust and fine dust: US National Weather Service (NOAA), in the
+public domain. Changed: cut to squares of India, rounded, fog worked out from
+humidity, wind and low cloud, chance of rain counted from twenty forecasts.
