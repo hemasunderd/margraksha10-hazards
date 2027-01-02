@@ -1,0 +1,9 @@
+The files on the branch "traffic" are made from the bus speeds of reclaim.city
+(https://api.reclaim.city/docs), which are measured from the live tracking of
+TGSRTC, APSRTC, BMTC, MTC, DTC, BEST, PMPML and other bus operators.
+
+Live bus data via reclaim.city, licensed under Creative Commons Attribution 4.0
+International: https://creativecommons.org/licenses/by/4.0/
+
+Changes: only roads where buses are much slower than usual are kept, with fewer
+details and rounded positions; hours without buses take the best hour.
