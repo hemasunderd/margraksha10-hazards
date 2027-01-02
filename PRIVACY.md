@@ -28,7 +28,7 @@ Your trips and the way they took, fuel fills, slow spots, parking spot, daily pl
 
 ### What is sent, and why
 
-Most directions and place names come from data saved on the phone. When the app does go online, it asks the free services listed below, and sends only what the question needs: a position or route for weather, roads and places nearby, the map area on screen, or the subject of a question. Places you search for, and routes, are worked out on the phone. As with every website, they also see your internet address. No name or account goes along.
+Most directions and place names come from data saved on the phone. When the app does go online, it asks the free services listed below, and sends only what the question needs: a position or route for roads and places nearby, the map area on screen, or the subject of a question. For the weather it only asks for a square about 500 km wide. Places you search for, and routes, are worked out on the phone. As with every website, they also see your internet address. No name or account goes along.
 
 ### Speech
 
@@ -66,9 +66,8 @@ Ask at https://github.com/hemasunderd/margraksha10-hazards/issues. That page is 
 
 - Map: OpenFreeMap (tiles.openfreemap.org)
 - Detailed map of India: OpenStreetMap (raw.githubusercontent.com)
-- Weather and rain: Open-Meteo (api.open-meteo.com)
+- Weather, rain and air, from ECMWF and NOAA: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
 - Bus speeds, by reclaim.city: hemasunderd/margraksha10-hazards (raw.githubusercontent.com)
-- Air quality: Open-Meteo (air-quality-api.open-meteo.com)
 - Currency: Frankfurter (api.frankfurter.dev)
 - Heights for descents: Terrain Tiles (s3.amazonaws.com)
 - Stories in Telugu: Wikipedia (te.wikipedia.org)
@@ -107,7 +106,7 @@ Overture Maps Foundation, under CDLA Permissive 2.0. overturemaps.org
 
 ### Weather and air
 
-Open-Meteo.com, under CC BY 4.0
+Contains modified open data of ECMWF, © European Centre for Medium-Range Weather Forecasts, www.ecmwf.int, under CC BY 4.0 (creativecommons.org/licenses/by/4.0), which accepts no liability for it. Visibility and dust: US National Weather Service (NOAA)
 
 ### Live traffic
 
