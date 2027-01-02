@@ -1,0 +1,49 @@
+# Makes the weather files of India for the app, onto the branch "weather".
+name: Weather
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [collect_weather.py, .github/workflows/weather.yml]
+  schedule:
+    # There is a new forecast four times a day. Most runs find nothing new, and
+    # end at once. GitHub starts some late, and leaves some out.
+    - cron: '17 1-23/2 * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: weather
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make
+        run: |
+          pip install --quiet eccodes==2.51.0 numpy
+          python3 -u collect_weather.py out ${{ github.event_name != 'schedule' && '--again' || '' }}
+      - name: Publish
+        if: hashFiles('out/index.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp LICENSE-weather.txt out/LICENSE.txt
+          cd out
+          # Only the latest is kept, or the repository would grow every day.
+          git init -q -b weather
+          git add -A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Weather of $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" weather
+      - name: Keep the schedule on
+        # GitHub turns it off after 60 days without other activity.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/weather.yml/enable"
