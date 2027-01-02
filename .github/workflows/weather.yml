@@ -10,6 +10,10 @@ on:
     # There is a new forecast four times a day. Most runs find nothing new, and
     # end at once. GitHub starts some late, and leaves some out.
     - cron: '17 1-23/2 * * *'
+  # Another chance: after each run of the reports, which start on their own.
+  workflow_run:
+    workflows: [Reports]
+    types: [completed]
 
 permissions:
   contents: write
@@ -26,7 +30,7 @@ jobs:
       - name: Make
         run: |
           pip install --quiet eccodes==2.51.0 numpy
-          python3 -u collect_weather.py out ${{ github.event_name != 'schedule' && '--again' || '' }}
+          python3 -u collect_weather.py out ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && '--again' || '' }}
       - name: Publish
         if: hashFiles('out/index.json') != ''
         env:
