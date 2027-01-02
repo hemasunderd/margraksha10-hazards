@@ -7,7 +7,11 @@ taken: never free text.
 
     python3 collect_reports.py FOLDER places.json
 
-FOLDER holds Reported_Hazards.csv and seen.json of the last run, if any.
+It also writes spots.json: where at least three phones told of hard braking on
+two days or more, and where water was reported, for warnings when it rains.
+
+FOLDER holds Reported_Hazards.csv, seen.json and brakes.json of the last run,
+if any.
 """
 import asyncio
 import csv
@@ -28,6 +32,9 @@ DAYS = {
     'Open manhole': 60, 'Pothole': 90, 'Broken road': 90, 'Rough Bump': 90,
     'Bad road': 90, 'Speed Breaker': 730,
 }
+BRAKE_TOPIC = 'margraksha10-brake'
+BRAKE_DAYS, WATER_DAYS = 180, 1095
+SAME_SPOT_M, MOST_SPOTS = 70, 3000
 KEEP_NOTES_DAYS = 90   # As long as the app asks relays to keep them.
 SAME_M = 80            # Closer reports of one kind are one hazard.
 MOST_NEW, MOST = 300, 5000
@@ -54,20 +61,93 @@ def in_india(at, squares):
     return f'{math.floor(at[0] * 2) / 2:.1f}_{math.floor(at[1] * 2) / 2:.1f}' in squares
 
 
+def is_sound(note, topic, now, verify):
+    if note['kind'] != KIND or ['t', topic] not in note['tags']:
+        return False
+    made = note['created_at']
+    if not now - KEEP_NOTES_DAYS * 86400 < made < now + 900:
+        return False
+    said = [0, note['pubkey'], made, note['kind'], note['tags'], note['content']]
+    digest = hashlib.sha256(json.dumps(
+        said, separators=(',', ':'), ensure_ascii=False).encode()).digest()
+    if digest.hex() != note['id'] or int.from_bytes(digest, 'big') >> (256 - WORK):
+        return False
+    return verify(note['pubkey'], digest, note['sig'])
+
+
+def read_brake(note, squares, now, verify):
+    """(place, direction, day) of a sound report of hard braking, or None."""
+    try:
+        if not is_sound(note, BRAKE_TOPIC, now, verify):
+            return None
+        news = json.loads(note['content'])
+        (lat, lng), to, on = news['at'], news['to'], day(news['on'])
+        if news['type'] != 'brake' or any(type(x) not in (int, float) for x in (lat, lng, to)):
+            return None
+        at = (round(float(lat), 4), round(float(lng), 4))
+        today = dt.datetime.fromtimestamp(now, dt.timezone.utc).date()
+        if not today - dt.timedelta(KEEP_NOTES_DAYS) <= on <= today + dt.timedelta(1):
+            return None
+        return (at, round(to) % 360, on) if in_india(at, squares) else None
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+
+
+def learn(known, notes, rows, squares, now, verify):
+    """Adds to what is known of each spot: {'seen', 'brake', 'water'}."""
+    today = dt.datetime.fromtimestamp(now, dt.timezone.utc).date()
+    oldest = (today - dt.timedelta(BRAKE_DAYS)).isoformat()
+    seen = {i: t for i, t in known.get('seen', {}).items()
+            if t > now - (KEEP_NOTES_DAYS + 1) * 86400}
+    brake = [b for b in known.get('brake', []) if max(b['days']) >= oldest]
+    new = 0
+    for note in sorted(notes, key=lambda n: (str(n.get('created_at')), str(n.get('id')))):
+        if note.get('id') in seen or new >= MOST_NEW:
+            continue
+        got = read_brake(note, squares, now, verify)
+        if got is None:
+            continue
+        new += 1
+        seen[note['id']] = note['created_at']
+        at, to, on = got
+        for b in brake:
+            turn = abs((b['to'] - to + 540) % 360 - 180)
+            if turn < 45 and metres(b['at'], at) < SAME_SPOT_M:
+                break
+        else:
+            b = {'at': list(at), 'to': to, 'days': {}}
+            brake.append(b)
+        b['days'][on.isoformat()] = b['days'].get(on.isoformat(), 0) + 1
+    oldest = (today - dt.timedelta(WATER_DAYS)).isoformat()
+    water = [w for w in known.get('water', []) if w['on'] >= oldest]
+    for row in rows:
+        at = place_of(row)
+        if row['Issue'] != '[Waterlogging]' or row['Status'] != 'Active' or not at:
+            continue
+        for w in water:
+            if metres(w['at'], at) < SAME_M:
+                w['on'] = max(w['on'], row['Last_Updated'])
+                break
+        else:
+            water.append({'at': list(at), 'on': row['Last_Updated']})
+    brake.sort(key=lambda b: max(b['days']))
+    water.sort(key=lambda w: w['on'])
+    return {'seen': seen, 'brake': brake[-MOST:], 'water': water[-MOST:]}
+
+
+def spots(known):
+    """What the app reads. One phone sends a place only once."""
+    return {
+        'brake': [[*b['at'], b['to']] for b in known['brake']
+                  if len(b['days']) >= 2 and sum(b['days'].values()) >= 3][-MOST_SPOTS:],
+        'water': [w['at'] for w in known['water']][-MOST_SPOTS:],
+    }
+
+
 def read(note, squares, now, verify):
     """(kind, place, day) of a sound report, or None."""
     try:
-        if note['kind'] != KIND or ['t', TOPIC] not in note['tags']:
-            return None
-        made = note['created_at']
-        if not now - KEEP_NOTES_DAYS * 86400 < made < now + 900:
-            return None
-        said = [0, note['pubkey'], made, note['kind'], note['tags'], note['content']]
-        digest = hashlib.sha256(json.dumps(
-            said, separators=(',', ':'), ensure_ascii=False).encode()).digest()
-        if digest.hex() != note['id'] or int.from_bytes(digest, 'big') >> (256 - WORK):
-            return None
-        if not verify(note['pubkey'], digest, note['sig']):
+        if not is_sound(note, TOPIC, now, verify):
             return None
         news = json.loads(note['content'])
         kind, on = news['type'], day(news['on'])
@@ -125,14 +205,14 @@ def merge(rows, seen, notes, squares, now, verify):
     return kept[-MOST:], seen, new
 
 
-async def ask(host, since):
+async def ask(host, since, topic):
     import websockets
     found = []
     try:
         async with websockets.connect(f'wss://{host}', open_timeout=20, max_size=2**22) as ws:
             until = None
             for _ in range(20):    # Pages of up to 500.
-                want = {'kinds': [KIND], '#t': [TOPIC], 'since': since, 'limit': 500}
+                want = {'kinds': [KIND], '#t': [topic], 'since': since, 'limit': 500}
                 if until is not None:
                     want['until'] = until
                 await ws.send(json.dumps(['REQ', 'all', want]))
@@ -151,7 +231,7 @@ async def ask(host, since):
     except Exception as e:
         print(host, 'failed:', repr(e)[:200])
         return found, False
-    print(host, len(found), 'notes')
+    print(host, len(found), topic)
     return found, True
 
 
@@ -178,7 +258,7 @@ async def main(folder, places):
             seen = json.load(f)
     with open(places) as f:
         squares = json.load(f)
-    answers = await asyncio.gather(*(ask(h, now - KEEP_NOTES_DAYS * 86400) for h in RELAYS))
+    answers = await asyncio.gather(*(ask(h, now - KEEP_NOTES_DAYS * 86400, TOPIC) for h in RELAYS))
     if not any(ok for _, ok in answers):
         sys.exit('No relay could be reached')
     notes = {n['id']: n for found, _ in answers for n in found if isinstance(n.get('id'), str)}
@@ -190,6 +270,22 @@ async def main(folder, places):
     with open(seen_path, 'w') as f:
         json.dump(seen, f, sort_keys=True, indent=0)
     print(new, 'new reports,', len(rows), 'hazards listed')
+
+    path = os.path.join(folder, 'brakes.json')
+    known = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            known = json.load(f)
+    answers = await asyncio.gather(
+        *(ask(h, now - KEEP_NOTES_DAYS * 86400, BRAKE_TOPIC) for h in RELAYS))
+    brakes = {n['id']: n for found, _ in answers for n in found if isinstance(n.get('id'), str)}
+    known = learn(known, brakes.values(), rows, squares, now, verifier())
+    with open(path, 'w') as f:
+        json.dump(known, f, sort_keys=True, indent=0)
+    told = spots(known)
+    with open(os.path.join(folder, 'spots.json'), 'w') as f:
+        json.dump(told, f, separators=(',', ':'))
+    print(len(told['brake']), 'braking spots,', len(told['water']), 'water spots')
 
 
 if __name__ == '__main__':

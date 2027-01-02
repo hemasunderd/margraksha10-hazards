@@ -1,6 +1,6 @@
 # MargRaksha10 privacy policy
 
-Updated 31 December 2026
+Updated 2 January 2027
 
 ## Permissions
 
@@ -24,7 +24,7 @@ MargRaksha10 has no accounts, no advertising and no tracking. Its maker runs no 
 
 ### What stays on your phone
 
-Your trips and the way they took, fuel fills, slow spots, parking spot, daily places, logged hazards, vehicle details, the FASTag balance you enter, emergency contact, settings, where the drive that is on goes to, and a list of errors in the app for you to share if you like. They are not backed up online. Clear the app storage in the phone settings, or uninstall the app, to delete all of it.
+Your trips and the way they took, fuel fills, slow spots, where you braked hard, parking spot, daily places, logged hazards, vehicle details, the FASTag balance you enter, emergency contact, settings, where the drive that is on goes to, and a list of errors in the app for you to share if you like. They are not backed up online. Clear the app storage in the phone settings, or uninstall the app, to delete all of it.
 
 ### What is sent, and why
 
@@ -45,6 +45,10 @@ SOS and Share My Trip open a message with your location, which goes only to whom
 ### Hazards you send
 
 Send to All Drivers makes the kind of hazard, its exact place and the day public, for anyone to see. Your words, name and phone are not in it, and nothing ties two of your reports together. It goes through public relays that others run, which see your internet address and the time. It cannot be taken back, but runs out by itself. To warn you, the app also asks those relays for the reports of others, without saying where you are. Sending happens only when you press it, or switch on Send My Hazards to All Drivers. Report on GitHub opens a public page there with your words too, and shows your GitHub name.
+
+### Where you brake hard
+
+Kept on your phone, to warn you the next time. Only if you switch on Share Where I Brake Hard, which is off at first, the place, direction and day of up to five such stops go out after a drive, the same way as hazards and as public. Places within 500 metres of the start, the end and your daily places are left out. Others are warned once three reports agree.
 
 ### Live trips
 
